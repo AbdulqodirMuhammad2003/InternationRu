@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BookOpen, Delete, GraduationCap, Info, MapPin, Mic, PlayCircle, Snail, Trophy, Volume2 } from "lucide-react";
 import type { UnitDetail } from "@/lib/data";
 import { toCyrillicLookalikes } from "@/lib/cyrillic";
@@ -176,6 +176,11 @@ export function ExerciseRun({
   // Anagramma: bosilgan harflarning (aralash qatordagi) indekslari.
   const [picked, setPicked] = useState<number[]>([]);
   const [checked, setChecked] = useState<boolean | null>(null);
+  // Tekshirilgach fokus "Keyingisi" tugmasiga o'tadi: yozish maydoni fokusda
+  // turgan holda o'chirilsa (disabled), iPhone Safari uni "fokusda" deb
+  // eslab qoladi va keyingi savolda bosilganda klaviatura ochilmaydi.
+  // Kompyuterda esa Enter bilan keyingi savolga o'tish ishlayveradi.
+  const actionRef = useRef<HTMLButtonElement>(null);
   // Juftlik: ulangan juftlar, tanlangan chap so'z va xato bo'lganmi.
   const [matched, setMatched] = useState<number[]>([]);
   const [matchLeft, setMatchLeft] = useState<number | null>(null);
@@ -211,6 +216,16 @@ export function ExerciseRun({
   useEffect(() => {
     if (question?.audio_text && !(kind === "audiotext" && qIndex > 0)) speakRu(question.audio_text);
   }, [question?.audio_text, qIndex, kind]);
+
+  useEffect(() => {
+    if (checked === null) return;
+    if (kind === "fill" || kind === "type" || kind === "dictation" || kind === "number") {
+      // Kechiktirib: aks holda tekshirgan o'sha Enter tugmani ham "bosib",
+      // javob ko'rinmasdan keyingi savolga o'tib ketadi.
+      const t = setTimeout(() => actionRef.current?.focus({ preventScroll: true }), 50);
+      return () => clearTimeout(t);
+    }
+  }, [checked, kind]);
 
   if (result !== null) {
     const great = result >= 80;
@@ -352,6 +367,8 @@ export function ExerciseRun({
 
   function check() {
     if (!canCheck || checked !== null) return;
+    // Maydon o'chirilishidan oldin fokusni rasman olib qo'yamiz (iOS uchun).
+    if (document.activeElement instanceof HTMLInputElement) document.activeElement.blur();
     if (kind === "speak") {
       record(matchesPronunciation(heard, [speechNorm(question.answer_text ?? question.prompt)]));
       return;
@@ -754,6 +771,7 @@ export function ExerciseRun({
 
         {kind === "number" && (
           <input
+            key={question.id}
             value={typed}
             onChange={(e) => setTyped(e.target.value.replace(/\D/g, ""))}
             onKeyDown={(e) => {
@@ -776,6 +794,7 @@ export function ExerciseRun({
         {kind === "dictation" && (
           <div className="flex flex-col gap-3">
             <input
+              key={question.id}
               value={typed}
               onChange={(e) => setTyped(e.target.value)}
               onKeyDown={(e) => {
@@ -900,6 +919,7 @@ export function ExerciseRun({
             <p className="text-center text-2xl font-semibold leading-relaxed text-ink-950 dark:text-ink-50">
               {question.prompt.split("___")[0]}
               <input
+                key={question.id}
                 value={typed}
                 onChange={(e) => setTyped(e.target.value)}
                 onKeyDown={(e) => {
@@ -977,6 +997,7 @@ export function ExerciseRun({
               {question.prompt} <span className="text-ink-400 dark:text-ink-500">→ ?</span>
             </p>
             <input
+              key={question.id}
               value={typed}
               onChange={(e) => setTyped(e.target.value)}
               onKeyDown={(e) => {
@@ -1015,6 +1036,7 @@ export function ExerciseRun({
         {/* Juftlikda "Tekshirish" kerak emas — hamma juft ulanganda o'zi tekshiriladi. */}
         {!(kind === "match" && checked === null) && (
           <button
+            ref={actionRef}
             onClick={checked === null ? check : next}
             disabled={checked === null && !canCheck}
             className="btn-press btn-3d mt-1 rounded-full bg-azure-600 py-3 text-sm font-bold text-white hover:bg-azure-500 disabled:opacity-40"

@@ -58,6 +58,9 @@ export function BookSheet({
   const correct = results.filter((r) => r.correct).length;
 
   function check() {
+    // Maydonlar o'chirilishidan oldin fokusni olib qo'yamiz — aks holda iPhone
+    // Safari klaviaturani keyinroq ochmay qolishi mumkin.
+    if (document.activeElement instanceof HTMLInputElement) document.activeElement.blur();
     setChecked(true);
     if (correct === questions.length) {
       spark();

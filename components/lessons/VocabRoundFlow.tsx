@@ -1055,6 +1055,8 @@ function SentenceStage({
 
   function submit() {
     if (checked !== null || !value.trim()) return;
+    // Maydon o'chirilishidan oldin fokusni olib qo'yamiz (iPhone klaviaturasi uchun).
+    if (document.activeElement instanceof HTMLInputElement) document.activeElement.blur();
     setChecked(normalize(value) === normalize(word.word));
   }
 
