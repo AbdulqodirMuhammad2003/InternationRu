@@ -22,10 +22,11 @@ import { KA2_05A, KA2_05B } from "./ka2-05";
 import { KA2_06A, KA2_06B } from "./ka2-06";
 import { KA2_07A, KA2_07B } from "./ka2-07";
 import { KA2_08A, KA2_08B } from "./ka2-08";
+import { KA2_09A, KA2_09B } from "./ka2-09";
 
 import { withExtraAudio } from "./audio-extra";
 
 export type { BookExercise, BookLesson };
 
 /** Kitob asosidagi darslar, kitob tartibida (har daraja ichida). */
-export const BOOK_LESSONS: BookLesson[] = [KA1_01A, KA1_01B, KA1_02A, KA1_02B, KA1_03A, KA1_03B, KA1_04A, KA1_04B, KA1_05A, KA1_05B, KA1_06A, KA1_06B, KA1_07A, KA1_07B, KA1_08A, KA1_08B, KA1_09A, KA1_09B, KA1_10A, KA1_10B, KA1_11A, KA1_11B, KA1_12A, KA1_12B, KA1_13A, KA1_13B, KA1_14A, KA1_14B, KA2_00, KA2_01A, KA2_01B, KA2_02A, KA2_02B, KA2_03A, KA2_03B, KA2_04A, KA2_04B, KA2_05A, KA2_05B, KA2_06A, KA2_06B, KA2_07A, KA2_07B, KA2_08A, KA2_08B].map(withExtraAudio);
+export const BOOK_LESSONS: BookLesson[] = [KA1_01A, KA1_01B, KA1_02A, KA1_02B, KA1_03A, KA1_03B, KA1_04A, KA1_04B, KA1_05A, KA1_05B, KA1_06A, KA1_06B, KA1_07A, KA1_07B, KA1_08A, KA1_08B, KA1_09A, KA1_09B, KA1_10A, KA1_10B, KA1_11A, KA1_11B, KA1_12A, KA1_12B, KA1_13A, KA1_13B, KA1_14A, KA1_14B, KA2_00, KA2_01A, KA2_01B, KA2_02A, KA2_02B, KA2_03A, KA2_03B, KA2_04A, KA2_04B, KA2_05A, KA2_05B, KA2_06A, KA2_06B, KA2_07A, KA2_07B, KA2_08A, KA2_08B, KA2_09A, KA2_09B].map(withExtraAudio);
