@@ -17,3 +17,10 @@ export function isAcceptedAnswer(value: string, answerText: string | null) {
   const v = normalizeAnswer(value);
   return v !== "" && (answerText ?? "").split("|").map(normalizeAnswer).includes(v);
 }
+
+/** Transkripsiya bitta kvadrat qavs ichida: ba'zi so'zlarda u bazada allaqachon
+ *  «[…]» ko'rinishida saqlangan — ikki qavs («[[…]]») chiqmasin. */
+export function bracketTranscription(t: string) {
+  const inner = t.trim().replace(/^\[+/, "").replace(/\]+$/, "").trim();
+  return inner ? `[${inner}]` : "";
+}

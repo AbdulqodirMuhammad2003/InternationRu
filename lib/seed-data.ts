@@ -10,6 +10,7 @@
  */
 import bcrypt from "bcryptjs";
 import { sql } from "./db";
+import { bracketTranscription } from "./answer";
 import type { SeedExercise } from "./seed-exercises";
 import { LESSON_CONTENT } from "./seed-lessons";
 import type { VocabSeed } from "./seed-lessons/types";
@@ -64,7 +65,7 @@ export async function insertRound(
       round_id: round.id,
       emoji: w.emoji,
       word: w.word,
-      transcription: w.transcription,
+      transcription: bracketTranscription(w.transcription).slice(1, -1),
       part_of_speech: w.pos,
       translation_uz: w.uz,
       definition: w.def,

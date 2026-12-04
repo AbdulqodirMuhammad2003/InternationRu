@@ -16,6 +16,7 @@ import {
 import type { VocabRoundWithWords, VocabWord } from "@/lib/data";
 import { setWordStagePassed, type VocabStage } from "@/app/actions";
 import { toCyrillicLookalikes } from "@/lib/cyrillic";
+import { bracketTranscription } from "@/lib/answer";
 import { matchesPronunciation, pronunciationTargets, SPEECH_ERRORS } from "@/lib/russian-speech";
 import { buzz, spark } from "@/lib/celebrate";
 import { Celebrate, CountUp } from "@/components/CountUp";
@@ -505,7 +506,7 @@ function LearnCard({
             {word.word}
           </p>
           <p className="text-sm text-ink-600 dark:text-ink-300">
-            [{word.transcription}]
+            {bracketTranscription(word.transcription)}
           </p>
         </div>
       </div>
@@ -967,7 +968,7 @@ function PronunciationStage({
         <p className="font-display text-2xl font-bold text-ink-950 dark:text-ink-50">
           {word.word}
         </p>
-        <p className="text-sm text-ink-600 dark:text-ink-300">[{word.transcription}]</p>
+        <p className="text-sm text-ink-600 dark:text-ink-300">{bracketTranscription(word.transcription)}</p>
       </div>
 
       {!unsupported && (

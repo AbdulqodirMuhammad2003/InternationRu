@@ -5,6 +5,7 @@ import Link from "next/link";
 import { CalendarClock, CheckCircle2, Trophy, Volume2 } from "lucide-react";
 import type { ReviewWord } from "@/lib/data";
 import { submitReviewAnswer } from "@/app/actions";
+import { bracketTranscription } from "@/lib/answer";
 
 export interface ReviewItem {
   word: ReviewWord;
@@ -166,7 +167,7 @@ export function ReviewSession({ items, nextDueAt }: { items: ReviewItem[]; nextD
                 onClick={() => speakRu(item.word.word)}
                 className="mt-1 inline-flex items-center gap-1 text-sm text-ink-500 hover:text-azure-600 dark:text-ink-400"
               >
-                <Volume2 size={14} /> [{item.word.transcription}]
+                <Volume2 size={14} /> {bracketTranscription(item.word.transcription)}
               </button>
             )}
           </div>
