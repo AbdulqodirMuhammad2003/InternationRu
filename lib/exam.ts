@@ -143,16 +143,25 @@ function spreadPick<T>(byLesson: T[][], count: number): { lessonIndex: number; i
 /** Kitob darslari (KA1-NNA/B) eski grammatika bankidan foydalanadi: urokning
  *  A qismi — eski R(NN) darsning savollari, 1-urokning B qismi — R00
  *  (alifbo). Boshqa B qismlar imtihonga faqat lug'ati bilan kiradi (null) —
- *  bitta bank ikki marta olinmasin. */
-const BANK_ALIAS: Record<string, string | null> = Object.fromEntries(
-  Array.from({ length: 14 }, (_, i) => {
+ *  bitta bank ikki marta olinmasin.
+ *  A2: KA2-00 — eski A2-01 («Давайте поговорим!»), KA2-NNA — eski A2-(NN+1). */
+const BANK_ALIAS: Record<string, string | null> = Object.fromEntries([
+  ...Array.from({ length: 14 }, (_, i) => {
     const n = String(i + 1).padStart(2, "0");
     return [
       [`KA1-${n}A`, `R${n}`],
       [`KA1-${n}B`, i === 0 ? "R00" : null],
     ];
-  }).flat()
-);
+  }).flat(),
+  ["KA2-00", "A2-01"],
+  ...Array.from({ length: 15 }, (_, i) => {
+    const n = String(i + 1).padStart(2, "0");
+    return [
+      [`KA2-${n}A`, `A2-${String(i + 2).padStart(2, "0")}`],
+      [`KA2-${n}B`, null],
+    ];
+  }).flat(),
+]);
 
 async function levelUnits(level: string) {
   return sql<{ id: number; code: string; title: string; order_index: number }[]>`
